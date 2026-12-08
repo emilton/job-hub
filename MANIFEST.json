@@ -6,7 +6,7 @@
     ".gitignore": "a5ef49d4e0298e8da4af0c5fe101e89d620cd4b4716ca1450e030a6ab7ce7740",
     "AGENTS.md": "a1afa61b855a79cc39a8c5ffff2e96812fc9326b1f4b708d825f82fb8ec54b46",
     "CLAUDE.md": "5653e589a029c9c02648a9e2d3a02954fae9fde200ceb958f7e3b60aac811b21",
-    "README.md": "609aaed712579ce1795a92a9335d2c9355c15b03e2752ae997917ee62e08eca4",
+    "README.md": "6d5840029c24fb654a28583a3f1cd1c3a3c92a85d36e57c8c3be2dd838feb88d",
     "docs/images/results-example.jpg": "827620239fca35c81335f403ca1021a4a8c60e4b39fd66ee7ac42641f9ad3252",
     "docs/images/setup-example.jpg": "ef29a7a0126d90f97d561fa72845b6a63efa6ad300b72165d32ef6876aeab634",
     "job-search/README.md": "a4aa93fefecd0a4a460da6b99d155a2c375478a447076fc716a27006fa6f2acd",
@@ -36,7 +36,7 @@
     "job-search/tools/build_map_roads.py": "fbd4e9be3eda5816847fa4242dddd39e350131a79b6e4a6ebb1910b0fa65cf67",
     "job-search/tools/cache_logos.py": "265a6ecea5b805da024917437a7ac89fcd474e68b04ad3c839b2ede1547eba99",
     "job-search/tools/export_context.py": "8a9a3f0c0e578a3b6b8f1419130433dc2dbeabc8963ef14ad1c7237875d10235",
-    "job-search/tools/export_release.py": "4301e7931b034d3463776d6e04a30d20968f9d722a7d3f680decebd81969ee4c",
+    "job-search/tools/export_release.py": "b5747724da8d1e51f999b17a01b8fd56535075af962601110a4fdf199c570477",
     "job-search/tools/import_feed.py": "d4e762e830874bb54d89050fe806277fbb2f6206a005ecc998cc6b9ef72da5b5",
     "job-search/tools/road-source-fhwa-il390.json": "bf45cbb8a2bde047f2fc0b11b29243b8b61a4dbfde5a7c2eb361056ee411794b"
   }
