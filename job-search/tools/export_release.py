@@ -21,9 +21,10 @@ FILES = [
         'road-source-fhwa-il390.json')],
     'job-search/prompts/run-search.txt', 'job-search/prompts/scheduled-search.txt',
     'job-search/tests/test_api.py', 'job-search/tests/test_profile.py', 'job-search/tests/test_release.py',
+    'docs/images/setup-example.jpg', 'docs/images/results-example.jpg',
 ]
 GENERATED = {
-    'README.md': '# Job Hub\n\nA private job search register powered by your Codex or Claude assistant.\n\nRun `python3 -B job-search/app/serve.py --open`, then upload your résumé and set\nyour search preferences. See [setup, workflow and operations](job-search/README.md).\n\nThis is a clean code-only distribution. It starts empty and enables no timer.\nSearch progress appears in a green panel while jobs are being found and checked.\nPersonal data stays in your own private workspace. No license has been selected yet.\n',
+    'README.md': '# Job Hub\n\nA private job search register powered by your Codex or Claude assistant.\n\nRun `python3 -B job-search/app/serve.py --open`, then upload your résumé and set\nyour search preferences. See [setup, workflow and operations](job-search/README.md).\n\nThis is a clean code-only distribution. It starts empty and enables no timer.\nSearch progress appears in a green panel while jobs are being found and checked.\nPersonal data stays in your own private workspace. No license has been selected yet.\n\n## Example\n\nThese screenshots use fictional résumé and job data.\n\n**1. Enter your search.** Upload a résumé and describe the work, salary target and commute.\n\n![Data-entry screen with a fictional résumé and search preferences](docs/images/setup-example.jpg)\n\n**2. Review the results.** Compare jobs, star interesting roles and track applications in the register.\n\n![Populated job register with fictional jobs and separate commute, pay, company and resilience assessments](docs/images/results-example.jpg)\n',
     'AGENTS.md': '''# Job Hub agent workflow
 
 Read job-search/README.md. This is a private, single-user workspace.
@@ -126,7 +127,7 @@ def build(output):
     terms = private_terms()
     secrets = re.compile(r'(?:sk-[A-Za-z0-9_-]{24,}|ghp_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|-----BEGIN (?:RSA |OPENSSH )?PRIVATE KEY-----)')
     for name, body in payload.items():
-        if name.endswith('.png'):
+        if name.lower().endswith(('.png', '.jpg', '.jpeg')):
             continue
         source = body.decode('utf-8')
         if any(term in source.casefold() for term in terms) or secrets.search(source):
