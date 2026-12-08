@@ -1,0 +1,18 @@
+name: Platform checks
+on: [push, pull_request]
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python3 -B -m unittest discover -s job-search/tests -q
+      - run: node --check job-search/app/app.js
+      - run: node --check job-search/app/profile.js
+      - run: node --check job-search/app/position-map.js
+      - run: python3 -B job-search/tools/export_release.py --out /tmp/job-hub.zip
