@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A rolling, evidence-linked job search with application documents and a personal application register.">
+  <title>Job Hub</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/js/logos/job-hub-tab.png?v=1">
+  <link rel="apple-touch-icon" href="/js/logos/job-hub-touch.png?v=1">
+  <link rel="stylesheet" href="/js/app.css">
+  <script defer src="/js/app.js"></script>
+  <script defer src="/js/profile.js"></script>
+</head>
+<body>
+  <a class="js-skip" href="#main">Skip to job search</a>
+  <main id="main" class="js-workspace" tabindex="-1">
+    <div id="notice" class="js-notice" role="status" aria-live="polite" hidden>
+      <p id="notice-message"></p>
+      <button id="dismiss-notice" class="js-icon-button" type="button" aria-label="Dismiss notification">×</button>
+    </div>
+    <section id="search-progress" class="js-search-progress" role="status" aria-live="polite" hidden>
+      <span class="js-progress-dot" aria-hidden="true"></span>
+      <div><strong>Searching for jobs…</strong><p>Checking Main and Other Positions. Your results will appear here automatically.</p></div>
+    </section>
+    <section id="profile-view" class="js-profile-view" aria-labelledby="profile-title" hidden>
+      <p class="js-eyebrow">YOUR SEARCH</p>
+      <h1 id="profile-title">Find work you want to do</h1>
+      <p>Start with your résumé and the work you’re looking for. Star interesting jobs and mark applications as you go; their actual duties will help guide future searches.</p>
+      <form id="profile-form">
+        <div class="js-profile-grid">
+          <label class="js-profile-wide">Résumé <span id="resume-current"></span><input id="profile-resume" type="file" accept=".pdf,.docx,.txt,.md"><small>PDF, DOCX, TXT or Markdown · up to 8 MB. Saved privately on this host for your search assistant.</small></label>
+          <label class="js-profile-wide">What work are you looking for?<textarea name="jobDetails" required rows="4" maxlength="12000" placeholder="Describe responsibilities, projects, skills you enjoy using, and anything you want to move toward."></textarea></label>
+          <label>Base salary target<input name="salaryTarget" type="number" min="1" max="1000000000" step="any" required></label>
+          <label>Currency<input name="currency" maxlength="3" pattern="[A-Z]{3}" required value="USD" aria-describedby="currency-help"><small id="currency-help">Three-letter code, for example USD, CAD or GBP.</small></label>
+          <label>Pay period<select name="salaryPeriod"><option value="year">Per year</option><option value="hour">Per hour</option></select></label>
+          <label>Minimum base pay, if firm<input name="salaryMinimum" type="number" min="1" step="any" placeholder="Optional"></label>
+          <label class="js-profile-wide">Where will you commute from?<input name="commuteOrigin" required maxlength="500" placeholder="City, neighborhood or address"><small>A city or neighborhood is enough. Exact locations stay private unless you explicitly authorize a mapping service.</small></label>
+          <label>Preferred one-way commute (minutes)<input name="commuteMinutes" type="number" min="1" max="1440" step="any" placeholder="Optional"></label>
+          <label>Work arrangement<select name="workplace"><option>Flexible</option><option>Onsite</option><option>Hybrid</option><option>Remote</option></select></label>
+          <label class="js-profile-wide">Search locations or relocation options<input name="geography" maxlength="2000" placeholder="Optional · regions, cities, remote employment base, relocation limits"></label>
+        </div>
+        <details class="js-profile-options"><summary>Refine the search</summary>
+          <p>These details help the assistant make assessments as useful as the work description. Leave unknowns blank; you can update them later.</p>
+          <div class="js-profile-grid">
+            <label>What should we call you?<input name="name" autocomplete="given-name" maxlength="200"></label>
+            <label>Timezone<input name="timezone" required placeholder="America/Chicago"></label>
+            <label>Usual arrival time<input name="arrivalWindow" placeholder="Optional · weekdays 8–9 AM"></label>
+            <label>Onsite days and commute exceptions<input name="onsiteDays" placeholder="Optional · up to two days for a longer drive"></label>
+            <label>Travel limits<input name="travel" placeholder="Optional · frequency and overnight travel"></label>
+            <label>Industries or employer types<input name="sectors" placeholder="Optional · interests, soft preferences or firm limits"></label>
+            <label class="js-profile-wide">Team, manager and culture<textarea name="people" rows="2" placeholder="What helps you do good work with other people?"></textarea></label>
+            <label class="js-profile-wide">Scope, autonomy and work style<textarea name="workStyle" rows="2" placeholder="Hands-on work, leadership, direct reports, company size, project phase or working environment."></textarea></label>
+            <label class="js-profile-wide">Employers or work to exclude<textarea name="exclusions" rows="2" placeholder="Explicit exclusions; archiving a job alone won’t create an exclusion."></textarea></label>
+            <label class="js-profile-wide">Eligibility, credentials and start constraints<textarea name="eligibility" rows="2" placeholder="Only facts you want considered, such as authorization, licenses, education or availability."></textarea></label>
+            <label class="js-profile-wide">What would make an adjacent role interesting?<textarea name="exploration" rows="2" placeholder="Other Positions explores a wider range of work and shows the transfer gaps."></textarea></label>
+            <label class="js-profile-wide">Other search preferences<textarea name="additionalPreferences" rows="3" placeholder="Anything else the assistant should consider or ask about."></textarea></label>
+          </div>
+        </details>
+        <p class="js-profile-help">Your configured Codex or Claude assistant reads the saved résumé, preferences and job feedback. The first search adds all worthwhile jobs it finds within the run. Use Run search for each subsequent search. Search coverage and unknowns stay visible.</p>
+        <p id="profile-error" role="alert" hidden></p>
+        <div class="js-profile-actions"><button id="save-profile" class="js-button" type="submit">Save and run first search</button><button id="cancel-profile" class="js-button js-button-secondary" type="button" hidden>Back to register</button></div>
+      </form>
+    </section>
+    <dialog id="application-handoff" class="js-application-handoff" aria-labelledby="handoff-title">
+      <h2 id="handoff-title">Work on this application</h2>
+      <p>Open this project in Codex or Claude and send this prompt.</p>
+      <textarea id="application-prompt" rows="9" readonly aria-label="Application prompt"></textarea>
+      <div class="js-profile-actions"><button id="copy-application-prompt" class="js-button" type="button">Copy prompt</button><button id="close-application-handoff" class="js-button js-button-secondary" type="button">Close</button></div>
+      <p id="handoff-status" role="status"></p>
+    </dialog>
+
+    <div id="browse-view">
+    <header class="js-intro">
+      <div>
+        <h1>Job Hub</h1>
+      </div>
+      <div class="js-header-actions">
+        <button id="edit-profile" class="js-button js-button-secondary" type="button">Search preferences</button>
+        <button id="run-search" class="js-button js-run-search" type="button"><span aria-hidden="true">↻</span> Run search</button>
+        <a class="js-register-link" href="#applied-register">Applied register <span id="applied-count" class="js-count">—</span><span aria-hidden="true">↓</span></a>
+        <a class="js-register-link" href="#archived-register">Archived <span id="archived-count" class="js-count">—</span><span aria-hidden="true">↓</span></a>
+      </div>
+    </header>
+    <nav id="official-resumes" class="js-official-resumes" aria-label="Saved résumés" hidden></nav>
+    <details id="search-brief" class="js-search-overview">
+      <summary class="js-search-overview-summary">
+        <div class="js-search-overview-copy">
+          <div class="js-search-overview-line">
+            <span id="feed-dot" class="js-feed-dot" aria-hidden="true"></span>
+            <strong id="checked-date">Connecting to your search…</strong>
+            <span id="search-run-status" class="js-search-run-status" role="status" aria-live="polite" hidden>
+              <span id="search-run-indicator" class="js-progress-dot" aria-hidden="true" hidden></span>
+              <span id="search-run-message"></span>
+            </span>
+          </div>
+          <p id="schedule-summary" class="js-search-overview-schedule"></p>
+        </div>
+        <span class="js-search-overview-toggle">Search details</span>
+      </summary>
+      <div class="js-search-overview-notes">
+        <p id="freshness-summary">Opening the saved recommendations and application register.</p>
+        <dl id="profile-details" class="js-profile-details"><div><dt>Profile</dt><dd>Loading…</dd></div></dl>
+      </div>
+    </details>
+
+    <div class="js-register-tabs" role="tablist" aria-label="Job search views">
+      <button id="main-positions-tab" type="button" role="tab" aria-selected="true" aria-controls="register-panel" data-register="main">Main Positions <span id="main-positions-count" class="js-heading-count">—</span></button>
+      <button id="other-positions-tab" type="button" role="tab" aria-selected="false" aria-controls="register-panel" data-register="other" tabindex="-1">Other Positions <span id="other-positions-count" class="js-heading-count">—</span></button>
+      <button id="map-tab" type="button" role="tab" aria-selected="false" aria-controls="map-panel" data-register="map" tabindex="-1">Map</button>
+    </div>
+    <p id="register-description" class="js-register-description">Roles aligned with your saved search interests.</p>
+    <div id="register-panel" role="tabpanel" aria-labelledby="main-positions-tab">
+    <section id="recommendations" class="js-recommendations" tabindex="-1" aria-labelledby="recommendations-heading">
+      <div class="js-section-heading">
+        <div><h2 id="recommendations-heading"><span id="recommended-title">Recommendations</span> <span id="recommended-count" class="js-heading-count">—</span></h2></div>
+        <p id="recommendation-caption">Scroll to browse · select a role for full details</p>
+      </div>
+      <div class="js-toolbar">
+        <div class="js-search-field"><label for="job-search">Find a role</label><input id="job-search" type="search" placeholder="Company, role, location, or evidence…" autocomplete="off"></div>
+        <div class="js-filter-field"><label for="posting-filter">Posting status</label><select id="posting-filter"><option value="all">All postings</option><option value="open">Open / active</option><option value="unknown">Unverified / unknown</option><option value="closed">Closed / unavailable</option></select></div>
+        <div class="js-order-field"><label for="job-order">Order</label><select id="job-order"><option value="newest">Newest</option><option value="resilience">Resilience</option><option value="distance">Distance</option><option value="pay">Base pay</option><option value="rating">Company rating</option></select></div>
+        <button id="refresh-jobs" class="js-button js-button-secondary js-refresh" type="button"><span aria-hidden="true">↻</span> Refresh view</button>
+      </div>
+      <p id="filter-summary" class="js-filter-summary" role="status" aria-live="polite"></p>
+      <div id="recommendation-list" class="js-job-list" role="region" aria-label="Scrollable job recommendations" tabindex="0" aria-busy="true"><div class="js-empty js-loading"><span class="js-loading-line" aria-hidden="true"></span><h3>Opening your shortlist</h3><p>Loading the saved job assessments…</p></div></div>
+    </section>
+
+    <section id="applied-register" class="js-applied-section" aria-labelledby="applied-heading" tabindex="-1">
+      <div class="js-section-heading">
+        <div><h2 id="applied-heading">Applied register <span id="applied-heading-count" class="js-heading-count">—</span></h2></div>
+        <p>Select an application for its details and documents.</p>
+      </div>
+      <div id="applied-list" class="js-applied-list"><div class="js-empty"><h3>Opening the application register</h3><p>Your saved application history will appear here.</p></div></div>
+    </section>
+    <section id="archived-register" class="js-applied-section" aria-labelledby="archived-heading" tabindex="-1">
+      <div class="js-section-heading"><h2 id="archived-heading">Archived jobs <span id="archived-heading-count" class="js-heading-count">—</span></h2>
+        <p>Archived jobs keep their history, documents and stars. Use Restore to bring one back.</p>
+      </div>
+      <div id="archived-list" class="js-applied-list"></div>
+    </section>
+    </div>
+    <section id="map-panel" role="tabpanel" aria-labelledby="map-tab" hidden>
+      <div id="position-map" aria-busy="true"><div class="js-empty"><h3>Opening the position map</h3><p>Loading saved role locations…</p></div></div>
+      <button id="refresh-map" class="js-button js-button-secondary" type="button" hidden>Refresh view</button>
+    </section>
+    <footer class="js-footer"><span>Personal career material · Job Search</span><span>Source dates and unknowns are shown with each role. Marking Applied records your status; it does not submit an application.</span></footer>
+    </div>
+    <section id="detail-view" class="js-detail-view" aria-label="Full job details" hidden>
+      <div class="js-detail-nav"><a id="back-to-list" href="#recommendations">← Back to recommendations</a><span id="detail-position"></span></div>
+      <div id="detail-content"></div>
+    </section>
+  </main>
+</body>
+</html>
